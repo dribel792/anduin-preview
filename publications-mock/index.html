@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Anduin — Products & Publications (MOCK)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF;--bg-tint:#F7F5FF;--bg-deep:#EDE9FE;
+  --purple:#5B21B6;--violet:#7C3AED;
+  --text:#17141F;--text-muted:#5B5670;--text-dim:#8E89A3;
+  --border:#E7E3F4;--border-strong:#D6D0EC;
+  --green:#0F9F6E;--green-bg:#E7F7F0;--red:#C2410C;--red-bg:#FDEEE6;
+  --amber:#B45309;--amber-bg:#FEF3C7;--grey-bg:#F1F0F5;
+  --mono:'JetBrains Mono',monospace;--display:'Space Grotesk',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:14px;-webkit-font-smoothing:antialiased;}
+a{color:var(--violet);text-decoration:none;} a:hover{text-decoration:underline;}
+button{font:inherit;cursor:pointer;}
+.mono{font-family:var(--mono);} .tnum{font-variant-numeric:tabular-nums;}
+.container{max-width:1240px;margin:0 auto;padding:0 28px;}
+.mock-banner{background:#17141F;color:#E3DDF6;text-align:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;padding:7px 12px;}
+.mock-banner b{color:#fff;}
+.navbar{border-bottom:1px solid var(--border);background:rgba(255,255,255,.94);position:sticky;top:0;backdrop-filter:blur(8px);z-index:20;}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:20px;}
+.logo{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--text);letter-spacing:-.02em;}
+.logo span{color:var(--violet);}
+.nav a{font-size:.86rem;color:var(--text-muted);margin-left:22px;font-weight:500;}
+.nav a.active{color:var(--purple);} .nav a.internal{color:var(--amber);}
+.gsearch{flex:1;max-width:420px;position:relative;}
+.gsearch input{width:100%;border:1px solid var(--border-strong);border-radius:10px;padding:8px 12px 8px 34px;font:inherit;font-size:.86rem;background:var(--bg-tint);}
+.gsearch input:focus{outline:2px solid var(--violet);background:#fff;}
+.gsearch svg{position:absolute;left:11px;top:9px;width:15px;height:15px;color:var(--text-dim);}
+.suggest{position:absolute;top:40px;left:0;right:0;background:#fff;border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 12px 32px rgba(23,20,31,.12);max-height:380px;overflow:auto;display:none;}
+.suggest a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;color:var(--text);border-bottom:1px solid var(--border);font-size:.84rem;}
+.suggest a:hover,.suggest a.hl{background:var(--bg-tint);text-decoration:none;}
+.suggest .s-meta{color:var(--text-dim);font-family:var(--mono);font-size:.72rem;}
+header.page{padding:36px 0 6px;}
+.label{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);}
+h1{font-family:var(--display);font-size:2rem;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px;}
+h2{font-family:var(--display);font-size:1.15rem;font-weight:600;margin:30px 0 12px;letter-spacing:-.01em;}
+.sub{color:var(--text-muted);max-width:760px;}
+main{padding:18px 0 90px;}
+.card{border:1px solid var(--border);border-radius:14px;background:#fff;}
+.card.tint{background:var(--bg-tint);}
+.pad{padding:18px 20px;}
+.grid-und{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin-top:14px;}
+.und{border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;transition:.15s;}
+.und:hover{border-color:var(--violet);background:var(--bg-tint);}
+.und.on{border-color:var(--violet);background:var(--bg-deep);}
+.und .n{font-family:var(--display);font-weight:600;font-size:1rem;}
+.und .p{font-family:var(--mono);font-size:.78rem;color:var(--text-muted);}
+.und .c{font-size:.74rem;color:var(--text-dim);margin-top:4px;}
+.und .c b{color:var(--green);font-weight:600;} .und .c i{color:var(--red);font-style:normal;font-weight:600;}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px;}
+.filters select,.filters input{border:1px solid var(--border-strong);border-radius:8px;padding:6px 9px;font:inherit;font-size:.82rem;background:#fff;}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;}
+.seg button{border:0;background:#fff;padding:6px 11px;font-size:.8rem;color:var(--text-muted);}
+.seg button.on{background:var(--violet);color:#fff;}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:600;}
+.chip.live{background:var(--green-bg);color:var(--green);} .chip.ko{background:var(--red-bg);color:var(--red);}
+.chip.settled{background:var(--grey-bg);color:var(--text-muted);} .chip.paused{background:var(--amber-bg);color:var(--amber);}
+.chip.cancelled{background:var(--grey-bg);color:var(--text-dim);}
+.chip.alert{background:var(--red);color:#fff;cursor:pointer;animation:pulse 1.4s infinite;}
+@keyframes pulse{50%{opacity:.7}}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;}
+.live .dot{animation:blink 1.6s infinite;} @keyframes blink{50%{opacity:.25}}
+table{width:100%;border-collapse:collapse;font-size:.82rem;}
+th{text-align:left;font-weight:600;color:var(--text-muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:9px 10px;border-bottom:1px solid var(--border-strong);background:var(--bg-tint);cursor:pointer;white-space:nowrap;user-select:none;}
+th.r,td.r{text-align:right;}
+td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap;}
+tr.row{cursor:pointer;} tr.row:hover td{background:var(--bg-tint);}
+tr.koed td{color:var(--text-dim);background:#FBFAFD;text-decoration:line-through;text-decoration-color:rgba(194,65,12,.35);}
+tr.koed td.keep{text-decoration:none;}
+tr.flash td{animation:flash 1.2s;} @keyframes flash{0%{background:#FDE2D3}100%{background:transparent}}
+.dir-L{color:var(--green);font-weight:600;} .dir-S{color:var(--red);font-weight:600;}
+.dist{display:inline-flex;align-items:center;gap:6px;}
+.bar{width:46px;height:5px;border-radius:3px;background:var(--grey-bg);overflow:hidden;display:inline-block;}
+.bar i{display:block;height:100%;}
+.doclinks a{font-family:var(--mono);font-size:.68rem;border:1px solid var(--border-strong);border-radius:5px;padding:1px 5px;margin-right:3px;color:var(--purple);}
+.doclinks a:hover{background:var(--bg-deep);text-decoration:none;}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--text-muted);font-size:.82rem;}
+.pager button{border:1px solid var(--border-strong);background:#fff;border-radius:8px;padding:5px 12px;margin-left:6px;}
+.pager button:disabled{opacity:.4;cursor:default;}
+.meta-line{display:flex;gap:14px;flex-wrap:wrap;color:var(--text-muted);font-size:.8rem;margin-top:6px;}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:18px;}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.kv div{padding:14px 18px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.kv div:nth-child(4n){border-right:0;}
+.kv dt{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;}
+.kv dd{font-family:var(--mono);font-size:1.02rem;margin-top:3px;}
+.kv dd small{font-size:.7rem;color:var(--text-dim);}
+.doc-row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--border);}
+.doc-row:last-child{border-bottom:0;}
+.doc-ico{width:34px;height:34px;border-radius:8px;background:var(--bg-deep);color:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.62rem;font-weight:600;flex:0 0 auto;}
+.doc-t{font-weight:600;font-size:.86rem;} .doc-m{font-family:var(--mono);font-size:.68rem;color:var(--text-muted);}
+.langs a{font-family:var(--mono);font-size:.74rem;font-weight:600;border:1px solid var(--violet);border-radius:6px;padding:3px 8px;margin-left:5px;}
+.langs a:hover{background:var(--violet);color:#fff;text-decoration:none;}
+.hash{font-family:var(--mono);font-size:.64rem;color:var(--text-dim);word-break:break-all;display:none;margin-top:3px;}
+.show-hash .hash{display:block;}
+.banner-ko{background:var(--red-bg);border:1px solid #F7C9B0;color:#7C2D12;border-radius:12px;padding:14px 18px;margin-top:16px;display:flex;gap:14px;align-items:center;}
+.banner-ko b{font-family:var(--display);}
+.banner-paused{background:var(--amber-bg);border:1px solid #FCD98A;color:#78350F;border-radius:12px;padding:12px 18px;margin-top:16px;}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-top:26px;}
+.tabs button{border:0;background:none;padding:9px 16px;font-size:.86rem;color:var(--text-muted);border-bottom:2px solid transparent;font-weight:500;}
+.tabs button.on{color:var(--purple);border-bottom-color:var(--violet);}
+svg.chart{width:100%;height:230px;display:block;}
+.notice{display:grid;grid-template-columns:150px 1fr auto;gap:16px;padding:14px 18px;border-bottom:1px solid var(--border);align-items:start;}
+.notice:last-child{border-bottom:0;}
+.ntype{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:5px;display:inline-block;}
+.nt-ko{background:var(--red-bg);color:var(--red);} .nt-settle{background:var(--grey-bg);color:var(--text-muted);}
+.nt-buffer{background:var(--bg-deep);color:var(--purple);} .nt-funding{background:var(--amber-bg);color:var(--amber);}
+.nt-mde{background:#FDE7EF;color:#9D174D;} .nt-supp{background:#E0F2FE;color:#0369A1;} .nt-cancel{background:var(--grey-bg);color:var(--text-dim);}
+.n-title{font-weight:600;} .n-sum{color:var(--text-muted);font-size:.82rem;margin-top:2px;}
+.big-search{display:flex;gap:10px;margin-top:20px;}
+.big-search input{flex:1;font:inherit;font-size:1.05rem;padding:13px 16px;border:1px solid var(--border-strong);border-radius:12px;}
+.big-search button,.btn{background:var(--violet);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;font-size:.86rem;}
+.btn.ghost{background:#fff;color:var(--purple);border:1px solid var(--border-strong);}
+.dl{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--border);}
+.dl:last-child{border-bottom:0;}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;}
+.pipe .card{padding:14px 16px;} .pipe .v{font-family:var(--display);font-size:1.6rem;font-weight:700;}
+.step{display:inline-block;font-family:var(--mono);font-size:.66rem;padding:2px 6px;border-radius:4px;margin-right:3px;}
+.s-ok{background:var(--green-bg);color:var(--green);} .s-wait{background:var(--amber-bg);color:var(--amber);} .s-off{background:var(--grey-bg);color:var(--text-dim);}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.8rem;}
+.flow .box{border:1px solid var(--border-strong);border-radius:8px;padding:8px 12px;background:#fff;}
+.flow .arr{color:var(--text-dim);}
+.toast{position:fixed;right:18px;bottom:18px;background:#17141F;color:#fff;border-radius:10px;padding:10px 14px;font-size:.8rem;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50;max-width:340px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;}
+.toast.on{opacity:1;transform:none;}
+.empty{padding:30px;text-align:center;color:var(--text-dim);}
+footer{border-top:1px solid var(--border);padding:22px 0;color:var(--text-dim);font-size:.76rem;}
+.modal-bg{position:fixed;inset:0;background:rgba(23,20,31,.45);display:none;align-items:center;justify-content:center;z-index:60;}
+.modal{background:#fff;border-radius:14px;width:min(720px,92vw);max-height:86vh;overflow:auto;padding:26px 30px;}
+.modal h3{font-family:var(--display);font-size:1.2rem;}
+.pdf{border:1px solid var(--border);border-radius:8px;padding:28px;margin-top:14px;font-size:.8rem;background:#FCFCFE;font-family:Georgia,serif;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="mock-banner"><b>CLICKABLE MOCK</b> · all series, prices, ISINs, addresses and documents are fictitious · data regenerates from a fixed seed · KOs are simulated live every few seconds</div>
+<nav class="navbar"><div class="container">
+  <a class="logo" href="#/products">anduin<span>.</span></a>
+  <div class="gsearch">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="gs" placeholder="Search ISIN, series ID, token address, underlying…" autocomplete="off" />
+    <div class="suggest" id="sugg"></div>
+  </div>
+  <div class="nav">
+    <a href="#/products" data-n="products">Products</a>
+    <a href="#/knocked-out" data-n="knocked-out">Knocked out</a>
+    <a href="#/notices" data-n="notices">Notices</a>
+    <a href="#/documents" data-n="documents">Documents</a>
+    <a href="#/data" data-n="data">Data</a>
+    <a href="#/ops" data-n="ops" class="internal">Pipeline ⚙</a>
+  </div>
+</div></nav>
+<div id="app"></div>
+<footer><div class="container">Anduin Issuance (JE) Limited · Issuer of tokenised knock-out certificates · All times UTC · MOCK — not an offer, not real data.</div></footer>
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modal"><div class="modal" id="modalc"></div></div>
+
+<script>
+/* ============================ seeded data ============================ */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const R=rng(20261228);
+const pick=a=>a[Math.floor(R()*a.length)];
+const hex=(n,r=R)=>{let s='';for(let i=0;i<n;i++)s+='0123456789abcdef'[Math.floor(r()*16)];return s;};
+const NOW=Date.UTC(2026,11,28,15,40,0);
+let clock=NOW;
+const UND=[
+ {k:'BTC',n:'Bitcoin',spot:94210,ratio:0.0001,dp:2,vol:.012,cls:'Crypto'},
+ {k:'ETH',n:'Ether',spot:3388.4,ratio:0.001,dp:2,vol:.016,cls:'Crypto'},
+ {k:'SOL',n:'Solana',spot:189.62,ratio:0.01,dp:3,vol:.022,cls:'Crypto'},
+ {k:'XRP',n:'XRP',spot:2.3184,ratio:1,dp:4,vol:.024,cls:'Crypto'},
+ {k:'BNB',n:'BNB',spot:702.15,ratio:0.01,dp:2,vol:.015,cls:'Crypto'},
+ {k:'DOGE',n:'Dogecoin',spot:0.3215,ratio:10,dp:5,vol:.03,cls:'Crypto'},
+ {k:'GOLD',n:'Gold',spot:2651.3,ratio:0.001,dp:2,vol:.005,cls:'Commodity'},
+ {k:'SILVER',n:'Silver',spot:30.84,ratio:0.1,dp:3,vol:.009,cls:'Commodity'},
+ {k:'US500',n:'US 500 Index',spot:6052.4,ratio:0.001,dp:2,vol:.006,cls:'Index'},
+ {k:'NAS100',n:'US Tech 100',spot:21544,ratio:0.0001,dp:2,vol:.008,cls:'Index'},
+ {k:'NVDA',n:'NVIDIA',spot:139.8,ratio:0.01,dp:2,vol:.018,cls:'Equity'},
+ {k:'TSLA',n:'Tesla',spot:421.06,ratio:0.01,dp:2,vol:.025,cls:'Equity'},
+];
+const U=Object.fromEntries(UND.map(u=>[u.k,u]));
+const LEVS=[2,3,5,8,10,15,20,25,30,40,50];
+// live spot state
+const spot={};UND.forEach(u=>spot[u.k]=u.spot);
+function dist(s){const p=spot[s.u];return s.dir==='L'?(p-s.barrier)/p:(s.barrier-p)/p;}
+
+const series=[];
+const byId={};
+function luhnish(s){let t=0;for(const c of s)t+=c.charCodeAt(0);return t%10;}
+let seq=1000;
+function mkSeries(u,dir,lev,issued,status){
+  const r=rng(seq*7919);
+  seq++;
+  const spot0=u.spot*(1+(r()-.5)*u.vol*6);
+  const strike=dir==='L'?spot0*(1-1/lev):spot0*(1+1/lev);
+  const bufBps=Math.max(20,Math.min(1500,Math.round((1e4/lev)*(0.2+r()*0.3)/10)*10));
+  const id=`AND-${u.k}-${dir}${lev}-${String(seq).padStart(5,'0')}`;
+  const isinBody='JE00A'+String(seq).padStart(6,'0');
+  const s={id,u:u.k,dir,lev,issued,status,strike0:strike,bufBps,
+    isin:isinBody+luhnish(isinBody),
+    token:'0x'+hex(40,r),symbol:`a${u.k}${dir}${lev}x${seq%1000}`,
+    sha:{kid_en:hex(64,r),kid_es:hex(64,r),ft_en:hex(64,r),ft_es:hex(64,r)},
+    fundingPaused:false,seed:seq*31};
+  s.strike=strike;
+  s.barrier=dir==='L'?strike*(1+bufBps/1e4):strike*(1-bufBps/1e4);
+  s.lastFunding=issued;
+  series.push(s);byId[id]=s;return s;
+}
+// ~3,200 series: mostly live, some KO'd, settled, cancelled
+for(let i=0;i<3200;i++){
+  const u=R()<.42?U.BTC:R()<.35?U.ETH:pick(UND);
+  const dir=R()<.62?'L':'S';
+  const lev=pick(LEVS);
+  const ageH=Math.pow(R(),2.2)*24*40; // most are young
+  const issued=NOW-ageH*3600e3;
+  let st='live';
+  const p=R();
+  if(ageH>2){ if(p<.30)st='settled'; else if(p<.36)st='ko'; else if(p<.375)st='cancelled'; }
+  const s=mkSeries(u,dir,lev,issued,st);
+  if(st==='ko'||st==='settled'){
+    const koAge=R()*Math.min(ageH,72);
+    s.koTs=NOW-koAge*3600e3;
+    if(s.koTs<issued)s.koTs=issued+600e3;
+    s.koPrice=s.barrier*(dir==='L'?(1-R()*.002):(1+R()*.002));
+    s.residual=Math.max(0,Math.abs(s.koPrice-s.strike)*U[s.u].ratio*(1-R()*.08));
+    if(st==='ko'&&NOW-s.koTs>3*3600e3){s.status='settled';}
+    if(s.status==='settled'){s.settledTs=s.koTs+(20+R()*160)*60e3;if(s.settledTs>NOW-60e3){s.settledTs=NOW-R()*(NOW-s.koTs)*.5;if(s.settledTs<s.koTs+600e3)s.status='ko';}}
+  }
+}
+// funding drift: strike moves a bit per 8h event; pause a few
+series.forEach(s=>{
+  const r=rng(s.seed);
+  const end=s.koTs||(s.status==='cancelled'?s.issued:clock);
+  const n=Math.floor((end-s.issued)/(8*3600e3));
+  let k=s.strike0;
+  for(let i=0;i<n;i++){const f=(r()-.35)*0.0003;k=k*(1+(s.dir==='L'?f:-f));}
+  s.strike=k;s.barrier=s.dir==='L'?k*(1+s.bufBps/1e4):k*(1-s.bufBps/1e4);
+  s.nFund=n;
+  const lastEvent=Math.floor(clock/(8*3600e3))*8*3600e3;
+  s.lastFunding=n>0?Math.max(s.issued,Math.min(end,lastEvent)):s.issued;
+});
+// live series: keep strike on the correct side of spot with a positive distance to barrier
+series.filter(s=>s.status==='live').forEach(s=>{
+  const p=spot[s.u];const g=1/s.lev*(0.75+R()*0.5);
+  s.strike=s.dir==='L'?p*(1-g):p*(1+g);
+  s.barrier=s.dir==='L'?s.strike*(1+s.bufBps/1e4):s.strike*(1-s.bufBps/1e4);
+  if(dist(s)<0.0015){s.strike=s.dir==='L'?p*(1-1/s.lev):p*(1+1/s.lev);s.barrier=s.dir==='L'?s.strike*(1+s.bufBps/1e4):s.strike*(1-s.bufBps/1e4);}
+});
+series.filter(s=>s.status==='live'&&R()<.012).forEach(s=>{s.fundingPaused=true;s.pausedAt=Math.floor(clock/(8*3600e3))*8*3600e3;});
+
+/* notices */
+const notices=[];
+let nseq=1;
+function addNotice(n){n.no='N-2026-'+String(nseq++).padStart(5,'0');n.sha=hex(64);notices.push(n);return n;}
+series.filter(s=>s.koTs).forEach(s=>{
+  addNotice({type:'ko',ts:s.koTs+40e3,title:`Knock-out notice — ${s.id}`,series:[s.id],sum:`Barrier ${fmt(s.barrier,U[s.u].dp)} reached at ${tsFmt(s.koTs)}. KO reference price ${fmt(s.koPrice,U[s.u].dp)}. Preliminary residual value per certificate ${fmt(s.residual,4)} USDC.`,ver:1});
+  if(s.status==='settled')addNotice({type:'settle',ts:s.settledTs,title:`Settlement notice — ${s.id}`,series:[s.id],sum:`Final residual value ${fmt(s.residual,4)} USDC per certificate paid; tokens burned.`,ver:2});
+});
+series.filter(s=>s.status==='cancelled').forEach(s=>addNotice({type:'cancel',ts:s.issued+3600e3,title:`Cancellation notice — ${s.id}`,series:[s.id],sum:'Series cancelled before issuance of tokens. No certificates outstanding.'}));
+const ethLive=series.filter(s=>s.u==='ETH'&&s.status==='live').slice(0,412).map(s=>s.id);
+addNotice({type:'buffer',ts:NOW-5.2*3600e3,title:'Maintenance buffer adjustment — 412 ETH series',series:ethLive,sum:'Pursuant to the Final Terms, the maintenance buffer of the affected series is adjusted from 250 bps to 300 bps effective 2026-12-28 12:00 UTC following elevated realised volatility. Barrier levels recalculated accordingly. Affected series listed in annex (CSV).',mass:true});
+const paused=series.filter(s=>s.fundingPaused).map(s=>s.id);
+addNotice({type:'funding',ts:NOW-7.6*3600e3,title:`Calculation Agent determination — skipped funding event 08:00 UTC (${paused.length} series)`,series:paused,sum:'The funding record for the 08:00 UTC funding event failed validation. The Calculation Agent has determined that no level adjustment is applied for this event; levels remain as last published until the next funding event.',mass:true});
+const solLive=series.filter(s=>s.u==='SOL'&&s.status!=='cancelled').slice(0,96).map(s=>s.id);
+addNotice({type:'mde',ts:NOW-31*3600e3,title:'Market disruption event — SOL reference price (resolved)',series:solLive,sum:'The reference price source for SOL was unavailable between 03:12 and 03:41 UTC. KO monitoring was suspended for this window per the Terms and Conditions; no knock-out was determined on stale prices.',mass:true});
+addNotice({type:'supp',ts:Date.UTC(2026,11,19,9,0),title:'Supplement No. 1 to the Base Prospectus',series:[],sum:'Supplement approved by the competent authority; adds Spanish-language KIDs and updates the risk factors on reference-price sourcing. Withdrawal right per Art. 23(2a) Prospectus Regulation until 2026-12-23.'});
+notices.sort((a,b)=>b.ts-a.ts);
+
+/* pipeline events (internal) */
+const pipe=[];
+function addPipe(evt,s,ts,lat){pipe.push({evt,id:s?s.id:'—',ts,lat,ok:true,stage:3});}
+series.slice().sort((a,b)=>b.issued-a.issued).slice(0,40).forEach(s=>addPipe('docs_published',s,s.issued,(1.2+R()*3)));
+series.filter(s=>s.koTs).sort((a,b)=>b.koTs-a.koTs).slice(0,40).forEach(s=>addPipe('knocked_out',s,s.koTs,(0.6+R()*2)));
+pipe.sort((a,b)=>b.ts-a.ts);
+
+/* ============================ helpers ============================ */
+function fmt(v,dp=2){if(v==null||isNaN(v))return '—';return Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});}
+function pad(n){return String(n).padStart(2,'0');}
+function tsFmt(t,sec=true){const d=new Date(t);return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}${sec?':'+pad(d.getUTCSeconds()):''} UTC`;}
+function ago(t){const s=(clock-t)/1e3;if(s<60)return Math.floor(s)+'s ago';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function statusChip(s){
+  if(s.status==='live')return s.fundingPaused?'<span class="chip paused">● Live · levels paused</span>':'<span class="chip live"><span class="dot"></span>Live</span>';
+  if(s.status==='ko')return '<span class="chip ko">Knocked out</span>';
+  if(s.status==='settled')return '<span class="chip settled">Settled</span>';
+  return '<span class="chip cancelled">Cancelled</span>';
+}
+function dirTxt(d){return d==='L'?'<span class="dir-L">Long</span>':'<span class="dir-S">Short</span>';}
+function toast(m){const t=document.getElementById('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3800);}
+const $app=document.getElementById('app');
+
+/* ============================ global search ============================ */
+const gs=document.getElementById('gs'),sugg=document.getElementById('sugg');
+function searchSeries(q,limit=12){
+  q=q.trim().toLowerCase();if(!q)return[];
+  const out=[];
+  for(const s of series){
+    if(s.id.toLowerCase().includes(q)||s.isin.toLowerCase().includes(q)||s.token.toLowerCase().startsWith(q)||s.symbol.toLowerCase().includes(q)){out.push(s);if(out.length>=limit)break;}
+  }
+  return out;
+}
+gs.addEventListener('input',()=>{
+  const q=gs.value.trim();
+  if(!q){sugg.style.display='none';return;}
+  const uMatch=UND.filter(u=>u.k.toLowerCase().startsWith(q.toLowerCase())||u.n.toLowerCase().startsWith(q.toLowerCase()));
+  const res=searchSeries(q,10);
+  let h=uMatch.map(u=>`<a href="#/products?u=${u.k}"><span><b>${u.n}</b> · all series</span><span class="s-meta">${series.filter(s=>s.u===u.k&&s.status==='live').length} live</span></a>`).join('');
+  h+=res.map(s=>`<a href="#/p/${s.id}"><span class="mono">${s.id}</span><span class="s-meta">${s.isin} · ${s.status}</span></a>`).join('');
+  sugg.innerHTML=h||'<div class="empty">No match. Try an ISIN (JE00A…), series ID or 0x token address.</div>';
+  sugg.style.display='block';
+});
+gs.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=sugg.querySelector('a');if(a){location.hash=a.getAttribute('href');sugg.style.display='none';gs.blur();}}});
+document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))sugg.style.display='none';});
+sugg.addEventListener('click',()=>{sugg.style.display='none';gs.value='';});
+
+/* ============================ router ============================ */
+function parseHash(){const h=location.hash.slice(1)||'/products';const [path,qs]=h.split('?');return {parts:path.split('/').filter(Boolean),q:Object.fromEntries(new URLSearchParams(qs||''))};}
+function route(){
+  const {parts,q}=parseHash();
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.n===parts[0]||(parts[0]==='p'&&a.dataset.n==='products')));
+  window.scrollTo(0,0);
+  const v=parts[0];
+  if(v==='p'&&parts[1]){ if(parts[2]==='kid'||parts[2]==='ft'){openDoc(byId[parts[1]],parts[2],parts[3]||'en');renderSeries(parts[1]);} else renderSeries(parts[1]); }
+  else if(v==='knocked-out')renderKO(q);
+  else if(v==='notices')renderNotices(q);
+  else if(v==='documents')renderDocs(q);
+  else if(v==='data')renderData();
+  else if(v==='ops')renderOps();
+  else renderFinder(q);
+}
+window.addEventListener('hashchange',route);
+
+/* ============================ finder ============================ */
+const F={u:'',dir:'',lev:'',distBand:'',lang:'',sort:'dist',asc:true,page:0,status:'live',per:50};
+let koSinceLoad=[];
+function renderFinder(q){
+  if(q.u!==undefined)F.u=q.u;
+  F.page=q.page?+q.page:0;
+  const live=series.filter(s=>s.status==='live');
+  const cards=UND.map(u=>{
+    const ls=live.filter(s=>s.u===u.k);
+    const L=ls.filter(s=>s.dir==='L').length,S=ls.length-L;
+    const near=ls.filter(s=>dist(s)<0.01).length;
+    return `<button class="und ${F.u===u.k?'on':''}" data-u="${u.k}"><div class="n">${u.k}</div><div class="p" data-spot="${u.k}">${fmt(spot[u.k],u.dp)}</div><div class="c">${ls.length} live · <b>${L}L</b> / <i>${S}S</i>${near?` · ${near} &lt;1% to KO`:''}</div></button>`;
+  }).join('');
+  $app.innerHTML=`<div class="container">
+  <header class="page"><div class="label">Products</div><h1>Knock-out certificates</h1>
+  <p class="sub">${fmt(live.length,0)} live series across ${UND.length} underlyings. Pick an underlying, filter, or search by ISIN / series ID / token address. Levels are the official published levels under the Final Terms.</p></header>
+  <div class="grid-und">${cards}</div>
+  <div class="filters">
+    <div class="seg" id="fstatus">${['live','all'].map(x=>`<button data-v="${x}" class="${F.status===x?'on':''}">${x==='live'?'Live only':'Incl. KO / settled'}</button>`).join('')}</div>
+    <div class="seg" id="fdir">${[['','Both'],['L','Long'],['S','Short']].map(([v,l])=>`<button data-v="${v}" class="${F.dir===v?'on':''}">${l}</button>`).join('')}</div>
+    <select id="flev"><option value="">Any leverage</option>${['2-5','6-10','11-20','21-50'].map(b=>`<option ${F.lev===b?'selected':''}>${b}</option>`).join('')}</select>
+    <select id="fdist"><option value="">Any distance to barrier</option>${[['0-1','< 1%'],['1-3','1–3%'],['3-10','3–10%'],['10-100','> 10%']].map(([v,l])=>`<option value="${v}" ${F.distBand===v?'selected':''}>${l}</option>`).join('')}</select>
+    <select id="flang"><option value="">Any KID language</option><option ${F.lang==='EN'?'selected':''}>EN</option><option ${F.lang==='ES'?'selected':''}>ES</option></select>
+    ${F.u?`<span class="chip settled">${F.u} <a href="#/products?u=" style="color:inherit">✕</a></span>`:''}
+    <span style="flex:1"></span>
+    <span id="kochip"></span>
+  </div>
+  <div class="card" style="overflow:hidden"><table><thead><tr>
+    <th data-s="id">Series</th><th data-s="u">Und.</th><th data-s="dir">Dir</th><th data-s="lev" class="r">Lev.</th>
+    <th data-s="strike" class="r">Strike</th><th data-s="barrier" class="r">Barrier (KO)</th><th class="r">Spot</th><th data-s="dist" class="r">To KO</th><th data-s="buf" class="r">Buffer</th>
+    <th data-s="fund">Levels as of</th><th data-s="issued">Issued</th><th>KID</th><th>Status</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="pager" id="pager"></div></div>`;
+  $app.querySelectorAll('.und').forEach(b=>b.onclick=()=>{location.hash='#/products?u='+(F.u===b.dataset.u?'':b.dataset.u);});
+  $app.querySelectorAll('#fstatus button').forEach(b=>b.onclick=()=>{F.status=b.dataset.v;F.page=0;renderFinder({});});
+  $app.querySelectorAll('#fdir button').forEach(b=>b.onclick=()=>{F.dir=b.dataset.v;F.page=0;renderFinder({});});
+  $app.querySelector('#flev').onchange=e=>{F.lev=e.target.value;F.page=0;fillTable();};
+  $app.querySelector('#fdist').onchange=e=>{F.distBand=e.target.value;F.page=0;fillTable();};
+  $app.querySelector('#flang').onchange=e=>{F.lang=e.target.value;fillTable();};
+  $app.querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{const k=th.dataset.s;if(F.sort===k)F.asc=!F.asc;else{F.sort=k;F.asc=true;}fillTable();});
+  fillTable();updateKoChip();
+}
+function filtered(){
+  let r=series.filter(s=>F.status==='live'?(s.status==='live'||koSinceLoad.includes(s.id)):s.status!=='cancelled');
+  if(F.u)r=r.filter(s=>s.u===F.u);
+  if(F.dir)r=r.filter(s=>s.dir===F.dir);
+  if(F.lev){const [a,b]=F.lev.split('-').map(Number);r=r.filter(s=>s.lev>=a&&s.lev<=b);}
+  if(F.distBand){const [a,b]=F.distBand.split('-').map(Number);r=r.filter(s=>s.status!=='live'||(dist(s)*100>=a&&dist(s)*100<b));}
+  const key={id:s=>s.id,u:s=>s.u,dir:s=>s.dir,lev:s=>s.lev,strike:s=>s.strike,barrier:s=>s.barrier,dist:s=>s.status==='live'?dist(s):9,buf:s=>s.bufBps,fund:s=>s.lastFunding,issued:s=>s.issued}[F.sort]||(s=>dist(s));
+  r.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*(F.asc?1:-1);});
+  return r;
+}
+function rowHtml(s){
+  const u=U[s.u];const d=s.status==='live'?dist(s):null;
+  const pct=d==null?0:Math.max(0,Math.min(1,d/0.1));
+  const col=d==null?'#ccc':d<.01?'#C2410C':d<.03?'#D97706':'#0F9F6E';
+  const koed=s.status!=='live';
+  const levels=s.fundingPaused?`<span class="chip paused" title="Funding updates paused; levels as last published">⏸ ${tsFmt(s.pausedAt,false).slice(11)}</span>`:`<span class="mono" style="font-size:.74rem">${tsFmt(s.lastFunding,false).slice(5,16)}</span>`;
+  return `<tr class="row ${koed?'koed':''}" data-id="${s.id}">
+   <td class="mono keep" style="font-size:.76rem">${s.id}</td><td>${s.u}</td><td>${dirTxt(s.dir)}</td><td class="r tnum">${s.lev}×</td>
+   <td class="r mono">${fmt(s.strike,u.dp)}</td><td class="r mono">${fmt(s.barrier,u.dp)}</td><td class="r mono" style="color:var(--text-muted)">${fmt(spot[s.u],u.dp)}</td>
+   <td class="r">${d==null?'—':`<span class="dist"><span class="mono">${(d*100).toFixed(2)}%</span><span class="bar"><i style="width:${pct*100}%;background:${col}"></i></span></span>`}</td>
+   <td class="r mono">${s.bufBps}</td><td>${levels}</td><td class="mono" style="font-size:.74rem">${ago(s.issued)}</td>
+   <td class="doclinks keep">${(!F.lang||F.lang==='EN')?`<a href="#/p/${s.id}/kid/en" onclick="event.stopPropagation()">EN</a>`:''}${(!F.lang||F.lang==='ES')?`<a href="#/p/${s.id}/kid/es" onclick="event.stopPropagation()">ES</a>`:''}</td>
+   <td class="keep">${s.status==='ko'||koSinceLoad.includes(s.id)?`<span class="chip ko">KO ${tsFmt(s.koTs).slice(11,19)}</span>`:statusChip(s)}</td></tr>`;
+}
+function fillTable(){
+  const tb=document.getElementById('tb');if(!tb)return;
+  const r=filtered();const pages=Math.max(1,Math.ceil(r.length/F.per));if(F.page>=pages)F.page=pages-1;
+  const slice=r.slice(F.page*F.per,(F.page+1)*F.per);
+  tb.innerHTML=slice.map(rowHtml).join('')||'<tr><td colspan="13" class="empty">No series match these filters.</td></tr>';
+  tb.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>location.hash='#/p/'+tr.dataset.id);
+  document.querySelectorAll('th[data-s]').forEach(th=>{th.textContent=th.textContent.replace(/ [▲▼]$/,'');if(th.dataset.s===F.sort)th.textContent+=F.asc?' ▲':' ▼';});
+  document.getElementById('pager').innerHTML=`<span>${fmt(r.length,0)} series · page ${F.page+1} of ${pages} · server-side paging (50/page)</span><span><button ${F.page===0?'disabled':''} id="pp">← Prev</button><button ${F.page>=pages-1?'disabled':''} id="pn">Next →</button></span>`;
+  document.getElementById('pp').onclick=()=>{F.page--;fillTable();};
+  document.getElementById('pn').onclick=()=>{F.page++;fillTable();};
+}
+function updateKoChip(){const c=document.getElementById('kochip');if(!c)return;c.innerHTML=koSinceLoad.length?`<span class="chip alert" onclick="location.hash='#/knocked-out'">${koSinceLoad.length} knocked out since you opened this page →</span>`:'<span class="chip live"><span class="dot"></span>Live · updates every few seconds</span>';}
+
+/* ============================ series page ============================ */
+function levelsHistory(s){
+  const r=rng(s.seed);const rows=[];
+  const end=s.koTs||clock;
+  let k=s.strike0;
+  rows.push({ts:s.issued,type:'initial',strike:k,barrier:s.dir==='L'?k*(1+s.bufBps/1e4):k*(1-s.bufBps/1e4),f:null,fsrp:null});
+  let t=Math.ceil(s.issued/(8*3600e3))*8*3600e3;
+  for(let i=0;i<s.nFund;i++){
+    const f=(r()-.35)*0.0003;k=k*(1+(s.dir==='L'?f:-f));
+    const skipped=s.fundingPaused&&i===s.nFund-1;
+    rows.push({ts:t,type:skipped?'skipped':'funding',strike:k,barrier:s.dir==='L'?k*(1+s.bufBps/1e4):k*(1-s.bufBps/1e4),f,fsrp:U[s.u].spot*(1+(r()-.5)*.02)});
+    t+=8*3600e3;if(t>end)break;
+  }
+  const f=s.strike/rows[rows.length-1].strike; // align history with the current published level
+  rows.forEach(x=>{x.strike*=f;x.barrier*=f;});
+  return rows;
+}
+function chart(s,rows){
+  const W=760,H=230,P=40;
+  const u=U[s.u];const r=rng(s.seed+5);
+  const end=s.koTs||clock;const t0=s.issued;const span=Math.max(end-t0,3600e3);
+  // synthetic spot path ending at koPrice / current spot
+  const N=80;const pts=[];let p=rows[0].strike*lev2(s);
+  const target=s.koPrice||spot[s.u];
+  for(let i=0;i<=N;i++){const tt=t0+span*i/N;const w=i/N;p=p*(1+(r()-.5)*u.vol*.5);const v=p*(1-w)+target*w;pts.push([tt,v]);}
+  const vals=pts.map(x=>x[1]).concat(rows.map(x=>x.strike),rows.map(x=>x.barrier));
+  const mn=Math.min(...vals),mx=Math.max(...vals);const pad=(mx-mn)*.08||1;
+  const X=t=>P+(t-t0)/span*(W-P-10);const Y=v=>H-24-(v-(mn-pad))/((mx+pad)-(mn-pad))*(H-40);
+  const path=pts.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');
+  const step=(key)=>{let d='';rows.forEach((q,i)=>{const x=X(q.ts),y=Y(q[key]);d+=(i?`H${x.toFixed(1)}V${y.toFixed(1)}`:`M${x.toFixed(1)},${y.toFixed(1)}`);});d+=`H${X(end).toFixed(1)}`;return d;};
+  const ko=s.koTs?`<circle cx="${X(s.koTs)}" cy="${Y(s.koPrice)}" r="5" fill="#C2410C"/><text x="${X(s.koTs)-6}" y="${Y(s.koPrice)-10}" text-anchor="end" font-size="11" fill="#C2410C" font-family="JetBrains Mono">KO</text>`:'';
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+   <text x="4" y="${Y(mx)}" font-size="10" fill="#8E89A3" font-family="JetBrains Mono">${fmt(mx,u.dp)}</text>
+   <text x="4" y="${Y(mn)}" font-size="10" fill="#8E89A3" font-family="JetBrains Mono">${fmt(mn,u.dp)}</text>
+   <path d="${path}" fill="none" stroke="#7C3AED" stroke-width="1.6"/>
+   <path d="${step('barrier')}" fill="none" stroke="#C2410C" stroke-width="1.4" stroke-dasharray="4 3"/>
+   <path d="${step('strike')}" fill="none" stroke="#17141F" stroke-width="1.2"/>
+   ${ko}
+   <text x="${W-10}" y="14" text-anchor="end" font-size="11" font-family="Inter"><tspan fill="#7C3AED">— Reference price (mock)</tspan>  <tspan fill="#17141F">— Strike</tspan>  <tspan fill="#C2410C">- - Barrier</tspan></text>
+  </svg>`;
+}
+function lev2(s){return s.dir==='L'?1/(1-1/s.lev):1/(1+1/s.lev);}
+function renderSeries(id){
+  const s=byId[id];
+  if(!s){$app.innerHTML=`<div class="container"><header class="page"><h1>Series not found</h1><p class="sub">No series with ID ${esc(id)}. <a href="#/documents">Try the document lookup</a>.</p></header></div>`;return;}
+  const u=U[s.u];const rows=levelsHistory(s);const d=s.status==='live'?dist(s):null;
+  const ns=notices.filter(n=>n.series.includes(s.id));
+  const pub=s.issued+90e3;
+  const docs=[['kid','Key Information Document (PRIIPs KID)','KID'],['ft','Final Terms','FT']];
+  const banner=s.koTs?`<div class="banner-ko"><div style="font-size:1.6rem">⛔</div><div><b>Knocked out ${tsFmt(s.koTs)}</b> · barrier ${fmt(s.barrier,u.dp)} reached (KO reference price ${fmt(s.koPrice,u.dp)}). Residual value ${fmt(s.residual,4)} USDC per certificate${s.status==='settled'?` · <b>settled ${tsFmt(s.settledTs)}</b>, tokens burned`:' · settlement pending'}.<br><span style="font-size:.8rem">Documents below remain available permanently as they applied to this series.</span></div></div>`
+   :s.status==='cancelled'?`<div class="banner-paused">This series was cancelled before tokens were issued. Cancellation notice below.</div>`
+   :s.fundingPaused?`<div class="banner-paused">⏸ <b>Funding updates paused since ${tsFmt(s.pausedAt)}.</b> The levels shown are the last published levels. See the Calculation Agent determination in Notices.</div>`:'';
+  $app.innerHTML=`<div class="container">
+  <header class="page"><div class="label"><a href="#/products?u=${s.u}">Products / ${u.n}</a></div>
+  <h1 class="mono" style="font-size:1.7rem">${s.id} ${statusChip(s)}</h1>
+  <p class="sub">${u.n} ${s.dir==='L'?'Long':'Short'} ${s.lev}× knock-out certificate · tokenised on Base</p>
+  <div class="meta-line"><span>ISIN <b class="mono">${s.isin}</b> <a href="#" onclick="navigator.clipboard&&navigator.clipboard.writeText('${s.isin}');toast('ISIN copied');return false">copy</a></span><span>Token <span class="mono">${s.symbol}</span> · <a class="mono" href="#" onclick="toast('Would open basescan.org/token/${s.token}');return false">${s.token.slice(0,10)}…${s.token.slice(-6)}</a></span><span>Issued ${tsFmt(s.issued)}</span><span>Ratio ${u.ratio} ${s.u}</span></div>
+  </header>
+  ${banner}
+  <div class="two">
+   <div>
+    <div class="card" style="overflow:hidden"><dl class="kv">
+      <div><dt>Strike</dt><dd>${fmt(s.strike,u.dp)}</dd></div>
+      <div><dt>Barrier (KO)</dt><dd>${fmt(s.barrier,u.dp)}</dd></div>
+      <div><dt>Maintenance buffer</dt><dd>${s.bufBps} <small>bps</small></dd></div>
+      <div><dt>Distance to KO</dt><dd>${d==null?'—':(d*100).toFixed(2)+'%'}</dd></div>
+      <div><dt>Reference price</dt><dd data-spot="${s.u}">${s.koTs?fmt(s.koPrice,u.dp):fmt(spot[s.u],u.dp)}</dd></div>
+      <div><dt>Leverage at issue</dt><dd>${s.lev}×</dd></div>
+      <div><dt>Funding events</dt><dd>${s.nFund}</dd></div>
+      <div><dt>Levels as of</dt><dd style="font-size:.78rem">${tsFmt(rows[rows.length-1].ts,false)}</dd></div>
+    </dl></div>
+    <div class="card pad" style="margin-top:16px">${chart(s,rows)}</div>
+   </div>
+   <div>
+    <div class="card" id="doccard">
+     <div class="pad" style="padding-bottom:6px;display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--display)">Documents</b><label style="font-size:.74rem;color:var(--text-muted)"><input type="checkbox" onchange="document.getElementById('doccard').classList.toggle('show-hash',this.checked)"> show SHA-256</label></div>
+     ${docs.map(([k,t,ic])=>`<div class="doc-row"><div class="doc-ico">${ic}</div><div style="flex:1"><div class="doc-t">${t}</div><div class="doc-m">v1 · published ${tsFmt(pub)}</div>
+       <div class="hash">EN ${s.sha[k+'_en']}<br>ES ${s.sha[k+'_es']}</div></div>
+       <div class="langs"><a href="#/p/${s.id}/${k}/en">EN</a><a href="#/p/${s.id}/${k}/es">ES</a></div></div>`).join('')}
+     ${ns.filter(n=>n.type==='ko'||n.type==='settle'||n.type==='cancel').map(n=>`<div class="doc-row"><div class="doc-ico" style="background:var(--red-bg);color:var(--red)">${n.type==='ko'?'KO':n.type==='settle'?'SET':'CXL'}</div><div style="flex:1"><div class="doc-t">${n.type==='ko'?'Knock-out notice (v1)':n.type==='settle'?'Knock-out notice (v2, settlement)':'Cancellation notice'}</div><div class="doc-m">${n.no} · ${tsFmt(n.ts)}</div></div><div class="langs"><a href="#" onclick="openNotice('${n.no}');return false">PDF</a></div></div>`).join('')}
+     <div class="doc-row"><div class="doc-ico">BP</div><div style="flex:1"><div class="doc-t">Base Prospectus + Supplement No. 1</div><div class="doc-m">programme document · <a href="#/documents">all programme docs</a></div></div><div class="langs"><a href="#/documents">EN</a></div></div>
+     <div class="pad" style="padding-top:10px;font-size:.72rem;color:var(--text-dim)">Permanent links: <span class="mono">anduin.finance/p/${s.id}/kid/es</span> always serves the latest KID version.</div>
+    </div>
+   </div>
+  </div>
+  <div class="tabs" id="stabs"><button class="on" data-t="lv">Level history (${rows.length})</button><button data-t="nt">Notices (${ns.length})</button><button data-t="dv">Document versions</button></div>
+  <div id="stab"></div></div>`;
+  const tabs={
+   lv:()=>`<div class="card" style="overflow:hidden;margin-top:12px"><table><thead><tr><th>Level time</th><th>Type</th><th class="r">Funding rate</th><th class="r">FSRP</th><th class="r">Strike</th><th class="r">Barrier</th><th class="r">Buffer</th></tr></thead><tbody>
+     ${rows.slice().reverse().slice(0,60).map(r=>`<tr><td class="mono">${tsFmt(r.ts)}</td><td>${r.type==='skipped'?'<span class="chip paused">skipped — CA determination</span>':r.type}</td><td class="r mono">${r.f==null?'—':(r.f*100).toFixed(4)+'%'}</td><td class="r mono">${r.fsrp?fmt(r.fsrp,u.dp):'—'}</td><td class="r mono">${fmt(r.strike,u.dp)}</td><td class="r mono">${fmt(r.barrier,u.dp)}</td><td class="r mono">${s.bufBps}</td></tr>`).join('')}
+     </tbody></table></div><p style="margin-top:8px;font-size:.78rem"><a href="#" onclick="toast('Would download levels_${s.id}.csv');return false">Download full history (CSV)</a> · <a href="#" onclick="toast('Would open /api/v1/series/${s.id}/levels');return false">JSON</a></p>`,
+   nt:()=>`<div class="card" style="margin-top:12px">${ns.length?ns.map(noticeRow).join(''):'<div class="empty">No notices for this series.</div>'}</div>`,
+   dv:()=>`<div class="card" style="overflow:hidden;margin-top:12px"><table><thead><tr><th>Document</th><th>Lang</th><th>Version</th><th>Published</th><th>SHA-256</th><th>Valid</th></tr></thead><tbody>
+     ${['kid','ft'].flatMap(k=>['en','es'].map(l=>`<tr><td>${k==='kid'?'PRIIPs KID':'Final Terms'}</td><td>${l.toUpperCase()}</td><td>v1</td><td class="mono">${tsFmt(pub)}</td><td class="mono" style="font-size:.66rem">${s.sha[k+'_'+l].slice(0,24)}…</td><td>${s.koTs?'until '+tsFmt(s.koTs,false):'current'}</td></tr>`)).join('')}
+     </tbody></table></div><p style="margin-top:8px;font-size:.76rem;color:var(--text-muted)">Versions are never overwritten. An updated KID (e.g. after a cost or SRI refresh) appears here as v2 and the permanent link moves to it.</p>`
+  };
+  const st=document.getElementById('stab');st.innerHTML=tabs.lv();
+  document.querySelectorAll('#stabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#stabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.innerHTML=tabs[b.dataset.t]();});
+}
+function openDoc(s,kind,lang){
+  if(!s)return;const u=U[s.u];const es=lang==='es';
+  const title=kind==='kid'?(es?'Documento de datos fundamentales':'Key Information Document'):(es?'Condiciones Finales':'Final Terms');
+  document.getElementById('modalc').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start"><div><div class="label">${kind.toUpperCase()} · ${lang.toUpperCase()} · v1 · PDF preview (mock)</div><h3>${title} — ${s.id}</h3></div><button class="btn ghost" onclick="closeModal()">Close</button></div>
+   <div class="doc-m" style="margin-top:6px">anduin.finance/p/${s.id}/${kind}/${lang} · sha256 ${s.sha[kind+'_'+lang]}</div>
+   <div class="pdf"><b>${title}</b><br>${es?'Producto':'Product'}: ${u.n} ${s.dir==='L'?'Long':'Short'} ${s.lev}× Knock-out Certificate (${s.symbol})<br>ISIN: ${s.isin} · ${es?'Emisor':'Issuer'}: Anduin Issuance (JE) Limited<br><br>
+   ${kind==='kid'?(es?'Indicador resumido de riesgo: 7 de 7. Usted podría perder toda su inversión. El producto se extingue automáticamente si el precio de referencia alcanza la barrera.':'Summary risk indicator: 7 out of 7. You could lose all of your investment. The product terminates automatically if the reference price reaches the barrier.'):`Initial strike ${fmt(s.strike0,u.dp)} · Initial maintenance buffer ${s.bufBps} bps · Ratio ${u.ratio} · Funding: passed through to strike at each funding event of the reference perpetual.`}
+   <br><br><span style="color:#999">[ … mock document body … ]</span></div>
+   <p style="margin-top:12px"><button class="btn" onclick="toast('Would download ${s.id}_${kind}_${lang}_v1.pdf from R2')">Download PDF</button></p>`;
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';const {parts}=parseHash();if(parts[0]==='p'&&parts[2])history.replaceState(null,'','#/p/'+parts[1]);}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+/* ============================ notices ============================ */
+const NT={ko:['KO notice','nt-ko'],settle:['Settlement','nt-settle'],buffer:['Buffer change','nt-buffer'],funding:['CA determination','nt-funding'],mde:['Market disruption','nt-mde'],supp:['Prospectus','nt-supp'],cancel:['Cancellation','nt-cancel']};
+function noticeRow(n){
+  const t=NT[n.type];
+  const ser=n.series.length===0?'Programme-wide':n.series.length===1?`<a class="mono" href="#/p/${n.series[0]}">${n.series[0]}</a>`:`<b>${n.series.length} series affected</b> · <a href="#" onclick="openNotice('${n.no}');return false">view list</a> · <a href="#" onclick="toast('Would download ${n.no}_affected_series.csv');return false">CSV</a>`;
+  return `<div class="notice"><div><span class="ntype ${t[1]}">${t[0]}</span><div class="doc-m" style="margin-top:6px">${tsFmt(n.ts)}</div><div class="doc-m">${n.no}</div></div>
+   <div><div class="n-title">${esc(n.title)}</div><div class="n-sum">${esc(n.sum)}</div><div style="font-size:.76rem;margin-top:4px">${ser}</div></div>
+   <div class="langs"><a href="#" onclick="openNotice('${n.no}');return false">PDF</a></div></div>`;
+}
+function openNotice(no){
+  const n=notices.find(x=>x.no===no);if(!n)return;
+  document.getElementById('modalc').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start"><div><div class="label">${NT[n.type][0]} · ${n.no}</div><h3>${esc(n.title)}</h3></div><button class="btn ghost" onclick="closeModal()">Close</button></div>
+   <div class="doc-m" style="margin-top:6px">published ${tsFmt(n.ts)} · sha256 ${n.sha}</div>
+   <div class="pdf">${esc(n.sum)}<br><br><span style="color:#999">[ … mock notice body … ]</span></div>
+   ${n.series.length>1?`<h2 style="margin-top:18px">Affected series (${n.series.length})</h2><div style="max-height:260px;overflow:auto;border:1px solid var(--border);border-radius:8px">${n.series.map(id=>`<div style="padding:5px 10px;border-bottom:1px solid var(--border)"><a class="mono" href="#/p/${id}" onclick="closeModal()">${id}</a> <span class="doc-m">${byId[id].isin}</span></div>`).join('')}</div>`:''}`;
+  document.getElementById('modal').style.display='flex';
+}
+function renderNotices(q){
+  const type=q.type===undefined?'key':q.type;
+  const show=n=>type==='all'?true:type==='key'?!['ko','settle','cancel'].includes(n.type):n.type===type;
+  let page=+(q.page||0);
+  const list=notices.filter(show);const per=40;const pages=Math.ceil(list.length/per)||1;
+  const counts=Object.fromEntries(Object.keys(NT).map(k=>[k,notices.filter(n=>n.type===k).length]));
+  $app.innerHTML=`<div class="container"><header class="page"><div class="label">Notices</div><h1>Public notices</h1>
+   <p class="sub">Every public notice issued by Anduin as issuer and Calculation Agent, newest first. Each notice is a signed PDF with a permanent URL; notices that affect many series carry an annex listing them. <a href="#" onclick="toast('Would open /notices.rss');return false">RSS</a> · <a href="#" onclick="toast('Would open /api/v1/notices');return false">JSON</a></p></header>
+   <div class="filters"><div class="seg">${[['key','Key notices ('+notices.filter(n=>!['ko','settle','cancel'].includes(n.type)).length+')'],['all','All ('+notices.length+')']].concat(Object.keys(NT).map(k=>[k,NT[k][0]+' ('+counts[k]+')'])).map(([v,l])=>`<button class="${type===v?'on':''}" onclick="location.hash='#/notices?type='+'${v}'">${l}</button>`).join('')}</div></div>
+   <div class="card">${list.slice(page*per,(page+1)*per).map(noticeRow).join('')}</div>
+   <div class="pager"><span>${list.length} notices · page ${page+1} of ${pages}</span><span><button ${page===0?'disabled':''} onclick="location.hash='#/notices?type=${type}&page=${page-1}'">← Prev</button><button ${page>=pages-1?'disabled':''} onclick="location.hash='#/notices?type=${type}&page=${page+1}'">Next →</button></span></div></div>`;
+}
+
+/* ============================ KO feed ============================ */
+function renderKO(q){
+  const win=q.w||'24h';const ms={'1h':3600e3,'24h':86400e3,'7d':7*86400e3,'all':1e15}[win];
+  const und=q.u||'';
+  const list=series.filter(s=>s.koTs&&clock-s.koTs<=ms&&(!und||s.u===und)).sort((a,b)=>b.koTs-a.koTs);
+  const today=series.filter(s=>s.koTs&&clock-s.koTs<=86400e3);
+  $app.innerHTML=`<div class="container"><header class="page"><div class="label">Knocked out</div><h1>Knock-out & settlement feed</h1>
+   <p class="sub">Every knock-out as determined by the Calculation Agent, with the KO notice. Knocked-out series stay reachable at their permanent URL with all documents.</p></header>
+   <div class="pipe"><div class="card"><div class="doc-m">KOs last 24h</div><div class="v">${today.length}</div></div><div class="card"><div class="doc-m">Settled last 24h</div><div class="v">${today.filter(s=>s.status==='settled').length}</div></div><div class="card"><div class="doc-m">Pending settlement</div><div class="v">${series.filter(s=>s.status==='ko').length}</div></div><div class="card"><div class="doc-m">Since page load</div><div class="v" style="color:var(--red)">${koSinceLoad.length}</div></div></div>
+   <div class="filters"><div class="seg">${['1h','24h','7d','all'].map(w=>`<button class="${win===w?'on':''}" onclick="location.hash='#/knocked-out?w=${w}${und?'&u='+und:''}'">${w}</button>`).join('')}</div>
+   <select onchange="location.hash='#/knocked-out?w=${win}&u='+this.value"><option value="">All underlyings</option>${UND.map(u=>`<option ${und===u.k?'selected':''}>${u.k}</option>`).join('')}</select>
+   <span style="flex:1"></span><button class="btn ghost" onclick="toast('Would download ko_events_2026-12-28.csv')">⬇ Today's KO list (CSV)</button></div>
+   <div class="card" style="overflow:hidden"><table><thead><tr><th>KO time</th><th>Series</th><th>Und.</th><th>Dir</th><th class="r">Lev.</th><th class="r">Barrier</th><th class="r">KO ref. price</th><th class="r">Residual / cert</th><th>Status</th><th>Notice</th></tr></thead><tbody>
+   ${list.slice(0,200).map(s=>{const u=U[s.u];return `<tr class="row" data-id="${s.id}"><td class="mono">${tsFmt(s.koTs)}</td><td class="mono" style="font-size:.76rem">${s.id}</td><td>${s.u}</td><td>${dirTxt(s.dir)}</td><td class="r">${s.lev}×</td><td class="r mono">${fmt(s.barrier,u.dp)}</td><td class="r mono">${fmt(s.koPrice,u.dp)}</td><td class="r mono">${fmt(s.residual,4)}</td><td>${s.status==='settled'?'<span class="chip settled">Settled</span>':'<span class="chip ko">Pending</span>'}</td><td class="doclinks"><a href="#" onclick="event.stopPropagation();openNotice(notices.find(n=>n.type==='ko'&&n.series[0]==='${s.id}').no);return false">PDF</a></td></tr>`;}).join('')||'<tr><td colspan="10" class="empty">No knock-outs in this window.</td></tr>'}
+   </tbody></table></div><p class="doc-m" style="margin-top:8px">${list.length} knock-outs${list.length>200?' · showing latest 200 (full list via CSV / API)':''}</p></div>`;
+  $app.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>location.hash='#/p/'+tr.dataset.id);
+}
+
+/* ============================ documents / lookup ============================ */
+function renderDocs(q){
+  $app.innerHTML=`<div class="container"><header class="page"><div class="label">Documents</div><h1>KID & Final Terms lookup</h1>
+   <p class="sub">Enter an ISIN, series ID or token contract address to get the PRIIPs KID and Final Terms in every available language, including for knocked-out and settled series.</p></header>
+   <div class="big-search"><input id="lk" placeholder="e.g. ${series[5].isin} · ${series[9].id} · ${series[2].token.slice(0,12)}…" value="${esc(q.q||'')}"/><button id="lkb">Find documents</button></div>
+   <div id="lkr" style="margin-top:16px"></div>
+   <h2>Programme documents</h2>
+   <div class="card">
+    ${[['Base Prospectus — Tokenised Knock-out Certificates','approved 2026-11-14 · EN','BP'],['Supplement No. 1 to the Base Prospectus','approved 2026-12-19 · EN','S1'],['Terms and Conditions (incorporated)','EN','T&C'],['Issuer: Articles of Association','signed 2026-09-03','AoA'],['Issuer: Audited financial statements','FY 2025','FIN']].map(([t,m,i])=>`<div class="doc-row"><div class="doc-ico">${i}</div><div style="flex:1"><div class="doc-t">${t}</div><div class="doc-m">${m}</div></div><div class="langs"><a href="#" onclick="toast('Would open PDF');return false">PDF</a></div></div>`).join('')}
+   </div></div>`;
+  const run=()=>{const v=document.getElementById('lk').value;const res=searchSeries(v,20);
+   document.getElementById('lkr').innerHTML=!v.trim()?'':res.length?`<div class="card">${res.map(s=>`<div class="doc-row"><div class="doc-ico">${s.u}</div><div style="flex:1"><div class="doc-t mono">${s.id} ${statusChip(s)}</div><div class="doc-m">${s.isin} · ${s.symbol} · issued ${tsFmt(s.issued,false)}</div></div>
+     <div class="langs">KID <a href="#/p/${s.id}/kid/en">EN</a><a href="#/p/${s.id}/kid/es">ES</a> &nbsp; FT <a href="#/p/${s.id}/ft/en">EN</a><a href="#/p/${s.id}/ft/es">ES</a></div></div>`).join('')}</div>`:'<div class="card empty">No series found for this identifier.</div>';};
+  document.getElementById('lkb').onclick=run;document.getElementById('lk').onkeydown=e=>{if(e.key==='Enter')run();};
+  if(q.q)run();
+}
+
+/* ============================ data ============================ */
+function renderData(){
+  $app.innerHTML=`<div class="container"><header class="page"><div class="label">Data</div><h1>Downloads & feeds</h1>
+   <p class="sub">Machine-readable publications for distributors, data vendors and regulators. Served from Anduin's own archive, cached at the edge.</p></header>
+   <h2>Daily files</h2><div class="card">
+   ${[['All live series with current levels','series_live_2026-12-28.csv / .json','updated every funding event'],['Knock-out events','ko_events_2026-12-28.csv','appended in real time'],['Level history — all series','levels_2026-12-28.csv.gz','end of day'],['Notice index','notices_index.json','real time']].map(([t,f,m])=>`<div class="dl"><div><div class="doc-t">${t}</div><div class="doc-m">${f} · ${m}</div></div><button class="btn ghost" onclick="toast('Would download ${f}')">Download</button></div>`).join('')}
+   </div>
+   <h2>Public API (read-only)</h2><div class="card pad mono" style="font-size:.78rem;line-height:1.9">
+   GET /api/v1/series?underlying=BTC&status=live&updated_since=2026-12-28T15:00:00Z<br>
+   GET /api/v1/series/{id}<br>GET /api/v1/series/{id}/levels<br>GET /api/v1/series/{id}/documents<br>GET /api/v1/notices?type=ko&since=…<br>GET /p/{id}/kid/{lang} &nbsp;→ latest KID PDF (permanent)<br>
+   <span style="color:var(--text-dim)">Feeds: /notices.rss · /ko.rss</span></div></div>`;
+}
+
+/* ============================ ops (internal) ============================ */
+function renderOps(){
+  const last=pipe.slice(0,60);
+  $app.innerHTML=`<div class="container"><header class="page"><div class="label" style="color:var(--amber)">Internal · behind Cloudflare Access · not public</div><h1>Publication pipeline</h1>
+   <p class="sub">Ekotek pushes an event → we fetch, verify the SHA-256 and archive the documents → we publish on anduin.finance → we check the public URL → we send a publication receipt back to Ekotek. Ekotek only stamps the series <span class="mono">filed</span> once our receipt arrives.</p>
+   <div class="flow"><span class="box">Ekotek outbox<br><span class="doc-m">signed webhook</span></span><span class="arr">→</span><span class="box">① Receive<br><span class="doc-m">202 + idempotency key</span></span><span class="arr">→</span><span class="box">② Fetch + verify sha256<br><span class="doc-m">copy to R2, write D1</span></span><span class="arr">→</span><span class="box">③ Publish<br><span class="doc-m">purge cache, anon GET check</span></span><span class="arr">→</span><span class="box">④ Receipt to Ekotek<br><span class="doc-m">url · sha256 · published_at</span></span><span class="arr">⟲</span><span class="box">Reconciliation<br><span class="doc-m">poll updated_since every 60s + nightly full diff</span></span></div></header>
+   <div class="pipe"><div class="card"><div class="doc-m">Events received 24h</div><div class="v">${fmt(1840+series.filter(s=>s.koTs&&clock-s.koTs<86400e3).length*2,0)}</div></div><div class="card"><div class="doc-m">p95 push → published</div><div class="v">3.4s</div></div><div class="card"><div class="doc-m">Receipts outstanding</div><div class="v" id="outst">0</div></div><div class="card"><div class="doc-m">Last reconciliation</div><div class="v" style="font-size:1rem;margin-top:8px">✓ 0 diffs · ${tsFmt(clock-42e3).slice(11)}</div></div></div>
+   <h2>Event log</h2><div class="card" style="overflow:hidden"><table><thead><tr><th>Received</th><th>Event</th><th>Series</th><th>Steps</th><th class="r">Latency</th></tr></thead><tbody id="pipetb">
+   ${last.map(pipeRow).join('')}</tbody></table></div></div>`;
+}
+function pipeRow(p){
+  const st=['received','verified','published','receipt sent'];
+  return `<tr><td class="mono">${tsFmt(p.ts)}</td><td class="mono">${p.evt}</td><td class="mono" style="font-size:.76rem"><a href="#/p/${p.id}">${p.id}</a></td><td>${st.map((x,i)=>`<span class="step ${i<=p.stage?'s-ok':i===p.stage+1?'s-wait':'s-off'}">${x}</span>`).join('')}</td><td class="r mono">${p.stage>=3?p.lat.toFixed(1)+'s':'…'}</td></tr>`;
+}
+
+/* ============================ live simulation ============================ */
+function tick(){
+  clock+=3000;
+  UND.forEach(u=>{spot[u.k]*=1+(R()-.5)*u.vol*0.35;});
+  // force a KO on a random near-barrier live series (or random) every tick w/ prob
+  if(R()<.7){
+    const live=series.filter(s=>s.status==='live');
+    const near=live.filter(s=>dist(s)<.02);
+    const s=near.length&&R()<.8?pick(near):pick(live);
+    if(s){
+      s.status='ko';s.koTs=clock;s.koPrice=s.barrier;s.residual=Math.abs(s.barrier-s.strike)*U[s.u].ratio*.97;
+      koSinceLoad.push(s.id);
+      addNotice({type:'ko',ts:clock+1500,title:`Knock-out notice — ${s.id}`,series:[s.id],sum:`Barrier ${fmt(s.barrier,U[s.u].dp)} reached at ${tsFmt(clock)}. Preliminary residual value per certificate ${fmt(s.residual,4)} USDC.`,ver:1});
+      notices.sort((a,b)=>b.ts-a.ts);
+      const p={evt:'knocked_out',id:s.id,ts:clock,lat:1+R()*2.5,stage:0};pipe.unshift(p);
+      [1,2,3].forEach(k=>setTimeout(()=>{p.stage=k;refreshOps();},k*700));
+      const {parts}=parseHash();
+      if(!parts[0]||parts[0]==='products'){
+        const tr=document.querySelector(`tr[data-id="${s.id}"]`);
+        if(tr){tr.outerHTML=rowHtml(s);const n=document.querySelector(`tr[data-id="${s.id}"]`);n.classList.add('flash');n.onclick=()=>location.hash='#/p/'+s.id;}
+        updateKoChip();
+        toast(`⛔ <b>${s.id}</b> knocked out at ${fmt(s.barrier,U[s.u].dp)} · KO notice published`);
+      }
+      if(parts[0]==='p'&&parts[1]===s.id)renderSeries(s.id);
+    }
+  }
+  if(R()<.15){const s=pick(series.filter(x=>x.status==='ko'&&clock-x.koTs>20e3));if(s){s.status='settled';s.settledTs=clock;}}
+  document.querySelectorAll('[data-spot]').forEach(el=>{const k=el.dataset.spot;const s=parseHash().parts[0]==='p'?byId[parseHash().parts[1]]:null;if(s&&s.koTs)return;el.textContent=fmt(spot[k],U[k].dp);});
+  const {parts}=parseHash();
+  if((!parts[0]||parts[0]==='products')&&R()<.35)softRefresh();
+}
+function softRefresh(){ // update distance cells without re-sorting, so rows don't jump
+  document.querySelectorAll('#tb tr.row').forEach(tr=>{const s=byId[tr.dataset.id];if(!s||s.status!=='live')return;const cells=tr.children;cells[6].textContent=fmt(spot[s.u],U[s.u].dp);const d=dist(s);const col=d<.01?'#C2410C':d<.03?'#D97706':'#0F9F6E';cells[7].innerHTML=`<span class="dist"><span class="mono">${(d*100).toFixed(2)}%</span><span class="bar"><i style="width:${Math.max(0,Math.min(1,d/.1))*100}%;background:${col}"></i></span></span>`;});
+}
+function refreshOps(){const tb=document.getElementById('pipetb');if(!tb)return;tb.innerHTML=pipe.slice(0,60).map(pipeRow).join('');const o=document.getElementById('outst');if(o)o.textContent=pipe.filter(p=>p.stage<3).length;}
+setInterval(tick,3000);
+route();
+</script>
+</body>
+</html>
